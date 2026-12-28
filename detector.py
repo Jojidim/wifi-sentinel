@@ -1,5 +1,6 @@
 from database import insert_scan 
 
+#weak encryption detector
 def analyze_scan(scan_data):
     insert_scan(scan_data)
     encryption = (scan_data.get("encryption") or "").upper().strip()
@@ -10,14 +11,10 @@ def analyze_scan(scan_data):
         alert = {"threat_type":"INSECURE_NETWORK",
                  "ssid": scan_data.get("ssid"),
                  "bssid": scan_data.get("bssid"),
-                 "details": "encryption is weak or missing"}
+                 "details": f" {encryption} encryption is weak or missing"}
         triggered_alerts.append(alert)
     
     return triggered_alerts
-
-
-
-
 
 #to test, run the dummy data below and it should print the triggered_alerts list
 # print(analyze_scan(scan_data={"ssid": "Cafe_FreeWifi",

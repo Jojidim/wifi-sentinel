@@ -24,13 +24,36 @@ def insert_scan(scan_data):
 
     return lastid
 
-
-
 # # test it by passing the dummy data below:
-init_db()
+# init_db()
 # print(insert_scan(scan_data={"ssid": "Cafe_FreeWifi",
 #                        "bssid": "00:00:00:00:00:01",
 #                        "rssi" : 0,
 #                        "encryption" : "WEP",
 #                        "channel" : 0}))
 #then cjeck the db file if it's there and that the information is correct
+
+
+
+
+def get_scans_by_ssid(ssid):
+    db = sqlite3.connect("sentinel.db")
+    db.row_factory = sqlite3.Row 
+    query = db.cursor() 
+
+    query.execute("SELECT * FROM scans WHERE ssid = ? ", (ssid,) ) 
+
+    ssidRows=query.fetchall()
+
+    results = []
+    for row in ssidRows:
+        results.append(dict(row))
+
+    db.close()
+
+    return(results)
+
+
+
+
+
