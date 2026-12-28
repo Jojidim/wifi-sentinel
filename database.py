@@ -1,12 +1,11 @@
-#connection of sqlll
 import sqlite3
 from datetime import datetime
 
 def init_db():
     db = sqlite3.connect("sentinel.db")
     query = db.cursor()
-    query.execute("CREATE TABLE IF NOT EXISTS scans(id INTEGER PRIMARY KEY AUTOINCREMENT, ssid TEXT DEFAULT ' ', bssid TEXT, rssi INTEGER, encryption TEXT, channel INTEGER, timestamp TEXT )") 
-    query.execute("CREATE TABLE IF NOT EXISTS alerts(id INTEGER PRIMARY KEY AUTOINCREMENT, threat_type TEXT, ssid TEXT DEFAULT' ', bssid TEXT, details TEXT, timestamp TEXT )") 
+    query.execute("CREATE TABLE IF NOT EXISTS scans(id INTEGER PRIMARY KEY AUTOINCREMENT, ssid TEXT DEFAULT '', bssid TEXT, rssi INTEGER, encryption TEXT, channel INTEGER, timestamp TEXT )") 
+    query.execute("CREATE TABLE IF NOT EXISTS alerts(id INTEGER PRIMARY KEY AUTOINCREMENT, threat_type TEXT, ssid TEXT DEFAULT'', bssid TEXT, details TEXT, timestamp TEXT )") 
     db.commit()
     db.close()
 
@@ -29,10 +28,11 @@ def insert_scan(scan_data):
 
 
 
-#test it by passing the dummy data below:
+# # test it by passing the dummy data below:
 # init_db()
 # print(insert_scan(scan_data={"ssid": "Cafe_FreeWifi",
 #                        "bssid": "00:00:00:00:00:01",
 #                        "rssi" : 0,
 #                        "encryption" : "WPA",
 #                        "channel" : 0}))
+#then cjeck the db file if it's there and that the information is correct
