@@ -16,3 +16,13 @@ def analyze_scan(scan_data):
     return triggered_alerts
 
 
+
+
+
+#to test, run the dummy data below and it should print the triggered_alerts list
+# print(analyze_scan(scan_data={"ssid": "Cafe_FreeWifi",
+#                        "bssid": "00:00:00:00:00:01",
+#                        "rssi" : 0,
+#                        "encryption" : "none",
+#                        "channel" : 0}))
+#if you were to change the encryption to something better like WPA2 it will return an empty list

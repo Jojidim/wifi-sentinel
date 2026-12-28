@@ -19,9 +19,7 @@ def insert_scan(scan_data):
     query.execute("INSERT INTO scans (ssid, bssid, rssi, encryption, channel, timestamp) VALUES (?, ?, ?, ?, ?, ?)", (scan_data.get("ssid"), scan_data.get("bssid"), scan_data.get("rssi"), scan_data.get("encryption"), scan_data.get("channel"), now))
 
     db.commit()
-
     lastid = query.lastrowid
-
     db.close()
 
     return lastid
@@ -29,10 +27,10 @@ def insert_scan(scan_data):
 
 
 # # test it by passing the dummy data below:
-# init_db()
+init_db()
 # print(insert_scan(scan_data={"ssid": "Cafe_FreeWifi",
 #                        "bssid": "00:00:00:00:00:01",
 #                        "rssi" : 0,
-#                        "encryption" : "WPA",
+#                        "encryption" : "WEP",
 #                        "channel" : 0}))
 #then cjeck the db file if it's there and that the information is correct
