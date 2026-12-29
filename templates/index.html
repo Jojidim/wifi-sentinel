@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi Sentinel</title>
+</head>
+
+
+
+<body>
+
+
+<header>
+    <h1>WiFi Sentinel</h1>
+    <span id="system_status"> Scanning... </span> <!-- status badge-->
+</header>
+
+
+<section>
+    <h2> Threat radar </h2>
+    <canvas id = "radar_canvas" width="300" height="300"> </canvas>
+</section>
+
+<section> 
+    <h2>Live threat Alerts</h2>
+    <div id = "live_alerts_list" > </div>
+</section>
+
+<section>
+    <h2>Detected Network</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    SSID
+                </th>
+                <th>
+                    BSSID
+                </th>
+                <th>
+                    RSSI
+                </th>
+                <th>
+                    ENCRYPTION
+                </th>
+                <th>
+                    Channel 
+                </th>
+                <th>
+                    Last Seen
+                </th>
+            </tr>
+        </thead>
+        <tbody id = "scans_table_body">
+
+        </tbody>
+
+    </table>
+
+</section>
+
+</body>
+
+</html>
