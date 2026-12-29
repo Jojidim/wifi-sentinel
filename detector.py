@@ -1,6 +1,6 @@
 from database import insert_scan 
 from database import get_scans_by_ssid
-
+from database import insert_alert
 
 def analyze_scan(scan_data):
 
@@ -15,6 +15,8 @@ def analyze_scan(scan_data):
 
     triggered_alerts = []
 
+
+
 #Rule 1: scans for weak encryption
     encryption = (scan_data.get("encryption") or "").upper().strip()
 
@@ -24,6 +26,7 @@ def analyze_scan(scan_data):
                  "bssid": scan_data.get("bssid"),
                  "details": f" {encryption} encryption is weak or missing"}
         triggered_alerts.append(alert) #adds to triggered alerts
+
 
 
 #Rule 2: scans for Evil Twinnn
@@ -70,6 +73,7 @@ def analyze_scan(scan_data):
 
 
 
-
-
+    for alert in triggered_alerts:
+        insert_alert(alert)
+    
     return triggered_alerts

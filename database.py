@@ -1,6 +1,7 @@
 import sqlite3
 from datetime import datetime
 
+
 def init_db():
     db = sqlite3.connect("sentinel.db")
     query = db.cursor()
@@ -9,6 +10,8 @@ def init_db():
     db.commit()
     db.close()
 
+
+#inserts scans to scans db
 def insert_scan(scan_data):
     t = datetime.now()
     now = t.isoformat()
@@ -24,18 +27,8 @@ def insert_scan(scan_data):
 
     return lastid
 
-# # test it by passing the dummy data below:
-# init_db()
-# print(insert_scan(scan_data={"ssid": "Cafe_FreeWifi",
-#                        "bssid": "00:00:00:00:00:01",
-#                        "rssi" : 0,
-#                        "encryption" : "WEP",
-#                        "channel" : 0}))
-#then cjeck the db file if it's there and that the information is correct
 
-
-
-
+#gets scans via ssid
 def get_scans_by_ssid(ssid):
     db = sqlite3.connect("sentinel.db")
     db.row_factory = sqlite3.Row 
@@ -54,6 +47,57 @@ def get_scans_by_ssid(ssid):
     return(results)
 
 
+#inserts alert to alert db
+def insert_alert(alert_data):
+    t = datetime.now()
+    now = t.isoformat()
 
+    db = sqlite3.connect("sentinel.db")
+    query = db.cursor() 
+
+    query.execute("INSERT INTO alerts (threat_type, ssid, bssid, details, timestamp ) VALUES (?, ?, ?, ?, ?)", (alert_data.get("threat_type"), alert_data.get("ssid"), alert_data.get("bssid"),alert_data.get("details"), now))
+
+    db.commit()
+    lastid = query.lastrowid
+    db.close()
+    return lastid
+
+
+#gets scans with a default of 50 scans
+def get_recent_scans(limit = 50):
+    db = sqlite3.connect("sentinel.db")
+    db.row_factory = sqlite3.Row 
+    query = db.cursor()      
+
+    query.execute("SELECT * FROM scans ORDER BY id DESC LIMIT ?", (limit,) ) 
+
+    ssidRows=query.fetchall()
+    
+    results = []
+    for row in ssidRows:
+        results.append(dict(row))
+    
+    db.close()
+    
+    return(results)
+
+
+#gets alerts with a default of 50 alerts
+def get_recent_alerts(limit = 50):
+    db = sqlite3.connect("sentinel.db")
+    db.row_factory = sqlite3.Row
+    query = db.cursor()
+
+    query.execute("SELECT * FROM alerts ORDER BY id DESC LIMIT ?", (limit, ))
+
+    ssidRows = query.fetchall()
+
+    results = []
+    for row in ssidRows:
+        results.append(dict(row))
+
+    db.close()
+
+    return(results)
 
 
