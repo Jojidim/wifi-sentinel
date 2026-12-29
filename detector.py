@@ -36,7 +36,7 @@ def analyze_scan(scan_data):
            known_bssid.add((scan.get("bssid") or "").upper().strip()) # 
 
         #if incoming bssids not in known bssids, trigger an alert: 
-        if bssid not in known_bssid:
+        if any(b != bssid for b in known_bssid):
             evilTwin_alert = {"threat_type":"EVIL_TWIN",
                  "ssid": scan_data.get("ssid"),
                  "bssid": scan_data.get("bssid"),

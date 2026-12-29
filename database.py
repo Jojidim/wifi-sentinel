@@ -41,7 +41,7 @@ def get_scans_by_ssid(ssid):
     db.row_factory = sqlite3.Row 
     query = db.cursor() 
 
-    query.execute("SELECT * FROM scans WHERE ssid = ? ", (ssid,) ) 
+    query.execute("SELECT * FROM scans WHERE ssid = ? ORDER BY id ASC", (ssid,) ) 
 
     ssidRows=query.fetchall()
 
