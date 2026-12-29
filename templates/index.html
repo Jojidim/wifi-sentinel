@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
     <title>WiFi Sentinel</title>
 </head>
 
@@ -17,9 +18,28 @@
 </header>
 
 
-<section>
-    <h2> Threat radar </h2>
-    <canvas id = "radar_canvas" width="300" height="300"> </canvas>
+<section class = "kpi_grid">
+  
+  <div class = "kpi_card" >
+    <p> Network scanned: </p>
+    <h2 id = "stat_total_networks" > 0 </h2>
+  </div>
+
+  <div class = "kpi_card" >
+    <p> Active Alerts: </p>
+    <h2 id = "stat_active_alerts" > 0 </h2>
+  </div>
+
+  <div class = "kpi_card" >
+    <p> Insecure networks: </p>
+    <h2 id = "stat_insecure_count" > 0 </h2>
+  </div>
+
+  <div class = "kpi_card" >
+      <p> Strongest signal/RSSI: </p>
+    <h2 id = "stat_strongest_rssi" > --dBm </h2>  
+  </div>
+
 </section>
 
 <section> 
