@@ -43,21 +43,33 @@ def analyze_scan(scan_data):
                  "details": f" unrecognized BSSID: {bssid} detected for existing SSID: {ssid}"}
             triggered_alerts.append(evilTwin_alert)
 
+    
+
+#Rule 3: Scans for sudden signal spikes                     
+    same_bssid_scans = []
+    new_rssi = scan_data.get("rssi")
+    
+    #checks if new bssid is the same as the past bssid
+    for scan in past_scans:
+        if ((scan.get("bssid") or "").upper().strip()) == bssid: 
+            same_bssid_scans.append(scan)
+
+    #gets the last rssi
+    if same_bssid_scans and new_rssi is not None:
+        last_rssi = same_bssid_scans[-1].get("rssi") 
+
+        #checks for spike then triggers the alert
+        if last_rssi is not None and (int(new_rssi) - int(last_rssi)) >= 20:
+            signalSpike_alert = {"threat_type":"SIGNAL_SPIKE",
+                             "ssid": scan_data.get("ssid"),
+                             "bssid": scan_data.get("bssid"),
+                             "details": f"Signal jumped from {last_rssi} to {new_rssi}"}
+            triggered_alerts.append(signalSpike_alert)
+
+
+
+
+
+
+
     return triggered_alerts
-
-
-            
-
-
-
-
-
-
-
-#to test, run the dummy data below and it should print the triggered_alerts list
-# print(analyze_scan(scan_data={"ssid": "Cafe_FreeWifi",
-#                        "bssid": "00:00:00:00:00:01",
-#                        "rssi" : 0,
-#                        "encryption" : "none",
-#                        "channel" : 0}))
-#if you were to change the encryption to something better like WPA2 it will return an empty list
