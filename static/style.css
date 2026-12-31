@@ -25,6 +25,8 @@ header{
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
     margin-bottom: 30px;
+    margin-left: 20px;
+    margin-right: 20px;
 }
 
 .kpi_card{
@@ -72,4 +74,6 @@ thead th:first-child{
 tr{
     border-bottom: 1px solid rgba(202, 198, 198, 0.719);
 }
+
+
 
