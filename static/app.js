@@ -28,7 +28,7 @@ function updateKPIs(scans, alerts){
     //display numbers
     total_net.textContent = scans.length
     active_alerts.textContent = alerts.length
-    insecure_count.textContent = scans.filter((scan => scan.encryption || "" ).toUpperCase().trim() == ["OPEN", "NONE", "WEP"]).length
+    insecure_count.textContent = scans.filter(scan => ["OPEN", "NONE", "WEP"].includes(( scan.encryption || "" ).toUpperCase().trim())).length
 
     //display strongest signal
     if (scans.length > 0){
