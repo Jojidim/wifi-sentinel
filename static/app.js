@@ -10,7 +10,6 @@ try{
     const alertsData = await resAlerts.json();
 
     updateKPIs(scansData, alertsData)
-    renderScans(alertsData)
 
 }
 catch (error) { 
@@ -57,6 +56,8 @@ function updateKPIs(scans, alerts){
     }
 
 
+    //displays live threat alerts
+    live_alerts.innerHTML = ""
     if (alerts.length === 0){
         const p = document.createElement("p")
         p.textContent = ("No active threats detected")
@@ -77,7 +78,8 @@ function updateKPIs(scans, alerts){
                     });
         }
 
-
+//displays detected network
+scans_table.innerHTML = ""
     scans.forEach(scan => { 
         const tr = document.createElement("tr")
         const td1 = document.createElement("td")
@@ -110,6 +112,4 @@ function updateKPIs(scans, alerts){
 }
 
 fetchDashboardData()
-renderAlerts(alertsData)
 setInterval(fetchDashboardData, 3000)
-
