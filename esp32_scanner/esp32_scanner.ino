@@ -2,7 +2,8 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-
+const int LED_PIN = 2;
+const int BUZZER_PIN = 4;
 const char* ssid = "your_wifi_ssid";
 const char* password = "you_wifi_password";
 const char* flask_URL = "http://192.168.1.12:5000/api/scan";
@@ -45,6 +46,9 @@ void setup() {
         Serial.print(".");
     }
     Serial.println("\nConnected to Wi-Fi!");
+
+    pinMode(LED_PIN, OUTPUT);
+    pinMode(BUZZER_PIN, OUTPUT);
 }
 
 //scans networks every 5 secpnds
@@ -68,8 +72,18 @@ void loop() {
             http.begin(flask_URL);
             http.addHeader("Content-Type", "application/json");
             int httpResponseCode = http.POST(jsonPayload);
+            String responseBody = http.getString();
             Serial.println("HTTP Response: " + String(httpResponseCode));
             http.end();
+
+            if (responseBody.indexOf("threat_type") != -1){
+                digitalWrite(LED_PIN, HIGH);
+                digitalWrite(BUZZER_PIN, HIGH);
+                delay(300);
+                digitalWrite(LED_PIN, LOW);
+                digitalWrite(BUZZER_PIN, LOW);
+            }
+
         }
     }
 
