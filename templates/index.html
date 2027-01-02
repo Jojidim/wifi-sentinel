@@ -1,84 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/static/style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/style.css" />
     <title>WiFi Sentinel</title>
-</head>
+  </head>
 
-<script src="/static/app.js"></script>
+  <body>
+    <header>
+      <h1>WiFi Sentinel</h1>
+      <span id="system_status"> Scanning... </span>
+      <!-- status badge-->
+      <button id="simulate_btn">Simulate Attack</button>
+    </header>
 
-<body>
+    <section class="kpi_grid">
+      <div class="kpi_card">
+        <p>Network scanned:</p>
+        <h2 id="stat_total_networks">0</h2>
+      </div>
 
-<header>
-    <h1>WiFi Sentinel</h1>
-    <span id="system_status"> Scanning... </span> <!-- status badge-->
-</header>
+      <div class="kpi_card">
+        <p>Active Alerts:</p>
+        <h2 id="stat_active_alerts">0</h2>
+      </div>
 
+      <div class="kpi_card">
+        <p>Insecure networks:</p>
+        <h2 id="stat_insecure_count">0</h2>
+      </div>
 
-<section class = "kpi_grid">
-  
-  <div class = "kpi_card" >
-    <p> Network scanned: </p>
-    <h2 id = "stat_total_networks" > 0 </h2>
-  </div>
+      <div class="kpi_card">
+        <p>Strongest signal/RSSI:</p>
+        <h2 id="stat_strongest_rssi">--dBm</h2>
+      </div>
+    </section>
 
-  <div class = "kpi_card" >
-    <p> Active Alerts: </p>
-    <h2 id = "stat_active_alerts" > 0 </h2>
-  </div>
+    <section>
+      <h2>Live threat Alerts</h2>
+      <div id="live_alerts_list"></div>
+    </section>
 
-  <div class = "kpi_card" >
-    <p> Insecure networks: </p>
-    <h2 id = "stat_insecure_count" > 0 </h2>
-  </div>
-
-  <div class = "kpi_card" >
-      <p> Strongest signal/RSSI: </p>
-    <h2 id = "stat_strongest_rssi" > --dBm </h2>  
-  </div>
-
-</section>
-
-<section> 
-    <h2>Live threat Alerts</h2>
-    <div id = "live_alerts_list" > </div>
-</section>
-
-<section>
-    <h2>Detected Network</h2>
-    <table>
+    <section>
+      <h2>Detected Network</h2>
+      <table>
         <thead>
-            <tr>
-                <th>
-                    SSID
-                </th>
-                <th>
-                    BSSID
-                </th>
-                <th>
-                    RSSI
-                </th>
-                <th>
-                    ENCRYPTION
-                </th>
-                <th>
-                    Channel 
-                </th>
-                <th>
-                    Last Seen
-                </th>
-            </tr>
+          <tr>
+            <th>SSID</th>
+            <th>BSSID</th>
+            <th>RSSI</th>
+            <th>ENCRYPTION</th>
+            <th>Channel</th>
+            <th>Last Seen</th>
+          </tr>
         </thead>
-        <tbody id = "scans_table_body">
-
-        </tbody>
-
-    </table>
-
-</section>
-
-</body>
-
+        <tbody id="scans_table_body"></tbody>
+      </table>
+    </section>
+    <script src="/static/app.js"></script>
+  </body>
 </html>

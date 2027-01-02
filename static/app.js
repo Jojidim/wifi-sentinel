@@ -106,10 +106,12 @@ scans_table.innerHTML = ""
         scans_table.append(tr)
     });
         
-
-
-
 }
+
+const simBtn = document.getElementById("simulate_btn")
+simBtn.addEventListener("click", async () => {await fetch("/api/simulate", {method: "POST"}); await fetchDashboardData()})
+
+
 
 fetchDashboardData()
 setInterval(fetchDashboardData, 3000)

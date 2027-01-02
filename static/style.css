@@ -19,6 +19,12 @@ header{
     font-weight: 600;
 }
 
+#simulate_btn{
+    font-size: 30px;
+    border-radius: 900px;
+    padding: 5px 15px;
+    cursor: pointer;
+}
 
 .kpi_grid{
     display: grid;

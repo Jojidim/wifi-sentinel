@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify, render_template
 from database import init_db, get_recent_scans, get_recent_alerts
 from detector import analyze_scan
+from simulator import BASELINE_SCANS, ATTACK_SCANS
 
 app = Flask(__name__)
 init_db()
@@ -38,13 +39,12 @@ def dashboard():
 
 
 
-
-
-
-
-
-
-
+@app.route("/api/simulate", methods=["POST"])
+def simulate_atttack():
+    for scan in BASELINE_SCANS + ATTACK_SCANS:
+        analyze_scan(scan)
+    return jsonify({"status": "simulated"}), 200
+        
 
 
 
